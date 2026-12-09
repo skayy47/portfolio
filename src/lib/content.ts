@@ -273,7 +273,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
         { year: "2022", title: "Return to Morocco — the pivot", place: "Casablanca", note: "Left medicine behind and chose technology. The real start.", kind: "pivot" },
         { year: "2022 – 2025", title: "Licence — Computer Science", place: "Mundiapolis · Cloud Computing & Security", note: "Bachelor’s in CS, specialising in cloud computing and security.", kind: "edu" },
         { year: "2025", title: "AI & Cloud Engineering Intern", place: "B-AGILE, Casablanca", note: "3 months (Jun–Aug): built and deployed a cloud-native AI microservice on Google Cloud — Python, Docker, CI/CD.", kind: "edu" },
-        { year: "2026 – 2027", title: "Engineering — final year", place: "ISGA, Casablanca", note: "UrbanSense, the real-time digital twin, defended Sept 2026 (jury: “excellent work”). 6-month PFE from early February 2027.", kind: "edu" },
+        { year: "2026 – 2027", title: "Engineering — final year", place: "ISGA, Casablanca", note: "UrbanSense, the real-time digital twin, defended Sept 2026 (jury: “excellent work”). 4–6 month PFE from early February 2027.", kind: "edu" },
         { year: "2027", title: "Ingénieur d’État — AI & Big Data", place: "Graduating", note: "State engineering degree in Artificial Intelligence & Big Data.", kind: "now" },
       ],
     },
@@ -452,13 +452,13 @@ export const CONTENT: Record<Locale, SiteContent> = {
     more: [
       {
         id: "urbansense",
-        name: "UrbanSense — Casablanca Digital Twin",
+        name: "UrbanSense — real-time traffic twin",
         kicker: "Streaming · Forecasting · Evaluated AI",
         blurb: {
           technical:
-            "Final-year team project (4 engineers) on Casablanca’s real road network (OSM), with METR-LA traffic dynamics replayed and labelled, and live TomTom ingestion as a second source: Kafka + Spark Structured Streaming into InfluxDB/MongoDB, a GRU seq2seq forecaster with split-conformal uncertainty (88.5% coverage at 90% nominal), a false-data-injection detector with its blind spot published, and a bilingual assistant evaluated on a 34-question golden set that rejected two LLMs for inventing numbers. I owned the Next.js + deck.gl console and the assistant.",
+            "Final-year team project (4 engineers) on Casablanca’s real road network (OSM), with METR-LA traffic dynamics replayed and labelled, and live TomTom ingestion as a second source: Kafka + Spark Structured Streaming into InfluxDB/MongoDB, a GRU seq2seq forecaster with split-conformal uncertainty (88.5% coverage at 90% nominal), a false-data-injection detector with its blind spot published, and a bilingual assistant evaluated on a 34-question golden set that rejected two LLMs for inventing numbers. The team shipped it with a Next.js + deck.gl console on top.",
           business:
-            "A digital twin of Casablanca’s roads that predicts congestion 15 minutes ahead, says how sure it is, spots tampered sensors, and answers questions in French or English — without making numbers up. Defended in September 2026; the jury called it “excellent work”.",
+            "A real-time traffic platform built by a team of four on Casablanca’s road network: 15-minute forecasts with an honest confidence range (traffic patterns replayed from a public dataset), tampered-sensor detection, and an assistant that answers in French or English without making numbers up. Defended in September 2026; the jury called it “excellent work”.",
         },
         metric: "p95 870 ms · MAE 3.07 · 88.5% coverage",
         tech: ["Kafka", "Spark", "PyTorch", "Next.js", "deck.gl"],
@@ -600,7 +600,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
         { year: "2022", title: "Retour au Maroc — le virage", place: "Casablanca", note: "J’ai quitté la médecine pour la technologie. Le vrai départ.", kind: "pivot" },
         { year: "2022 – 2025", title: "Licence — Informatique", place: "Mundiapolis · Cloud Computing & Sécurité", note: "Licence en informatique, option cloud computing et sécurité.", kind: "edu" },
         { year: "2025", title: "Stagiaire Ingénierie IA & Cloud", place: "B-AGILE, Casablanca", note: "3 mois (juin–août) : conception et déploiement d’un microservice IA sur Google Cloud — Python, Docker, CI/CD.", kind: "edu" },
-        { year: "2026 – 2027", title: "Cycle ingénieur — dernière année", place: "ISGA, Casablanca", note: "UrbanSense, jumeau numérique temps réel, soutenu en sept. 2026 (jury : « excellent work »). PFE de 6 mois à partir de début février 2027.", kind: "edu" },
+        { year: "2026 – 2027", title: "Cycle ingénieur — dernière année", place: "ISGA, Casablanca", note: "UrbanSense, jumeau numérique temps réel, soutenu en sept. 2026 (jury : « excellent work »). PFE de 4 à 6 mois à partir de début février 2027.", kind: "edu" },
         { year: "2027", title: "Ingénieur d’État — IA & Big Data", place: "Diplomation", note: "Diplôme d’ingénieur d’État en Intelligence Artificielle & Big Data.", kind: "now" },
       ],
     },
@@ -779,13 +779,13 @@ export const CONTENT: Record<Locale, SiteContent> = {
     more: [
       {
         id: "urbansense",
-        name: "UrbanSense — jumeau numérique de Casablanca",
+        name: "UrbanSense — jumeau numérique du trafic",
         kicker: "Streaming · Prévision · IA évaluée",
         blurb: {
           technical:
-            "Projet de fin d’année en équipe (4 ingénieurs) sur le vrai réseau routier de Casablanca (OSM), avec la dynamique de trafic METR-LA rejouée et signalée, et l’ingestion TomTom en direct comme seconde source : Kafka + Spark Structured Streaming vers InfluxDB/MongoDB, prévision GRU seq2seq avec incertitude conforme (88,5 % de couverture pour 90 % visés), détecteur d’injection de fausses données avec sa limite publiée, et assistant bilingue évalué sur un golden set de 34 questions qui a rejeté deux LLM inventant des chiffres. J’ai porté la console Next.js + deck.gl et l’assistant.",
+            "Projet de fin d’année en équipe (4 ingénieurs) sur le vrai réseau routier de Casablanca (OSM), avec la dynamique de trafic METR-LA rejouée et signalée, et l’ingestion TomTom en direct comme seconde source : Kafka + Spark Structured Streaming vers InfluxDB/MongoDB, prévision GRU seq2seq avec incertitude conforme (88,5 % de couverture pour 90 % visés), détecteur d’injection de fausses données avec sa limite publiée, et assistant bilingue évalué sur un golden set de 34 questions qui a rejeté deux LLM inventant des chiffres. L’équipe l’a livré avec une console Next.js + deck.gl par-dessus.",
           business:
-            "Un jumeau numérique des routes de Casablanca qui prévoit les bouchons à 15 minutes, dit à quel point elle est sûre, repère les capteurs falsifiés et répond en français ou en anglais — sans inventer de chiffres. Soutenu en septembre 2026, avis du jury : « excellent work ».",
+            "Une plateforme de trafic temps réel, construite à quatre sur le réseau routier de Casablanca : prévisions à 15 minutes avec une marge de confiance honnête (trafic rejoué à partir d’un jeu de données public), détection de capteurs falsifiés, et un assistant qui répond en français ou en anglais sans inventer de chiffres. Soutenu en septembre 2026, avis du jury : « excellent work ».",
         },
         metric: "p95 870 ms · MAE 3,07 · couverture 88,5 %",
         tech: ["Kafka", "Spark", "PyTorch", "Next.js", "deck.gl"],

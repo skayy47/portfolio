@@ -37,7 +37,7 @@ const MEASURED = [
 ];
 
 const WHAT = [
-  { k: "01", title: "My part", body: "Owned M3 — the Next.js + deck.gl console and the agentic assistant — and implemented all four modules at the team's request. Wrote the 18,000-word report in French, the 18-slide deck and a 22-page rehearsal guide." },
+  { k: "01", title: "What the team shipped", body: "A final-year team project (PFA, 4 engineers): the streaming pipeline, the GRU forecaster, the attack detector, a Next.js + deck.gl console with the bilingual assistant, an 18,000-word report in French and an 18-slide deck." },
   { k: "02", title: "Beats the baseline, honestly", body: "MAE 3.07 beats the published FC-LSTM (3.44) and correctly never beats DCRNN (2.77) — a result that did would signal leakage, so it was checked for." },
   { k: "03", title: "An evaluation that says no", body: "A 34-question bilingual golden set plus a mechanical groundedness check rejected two LLMs (35.3% and 55.9% grounded) for inventing numbers. The shipped assistant routes deterministically instead." },
   { k: "04", title: "A negative result, published", body: "An A4 corridor attack defeats spatial detection (1.0× vs 9.4× / 3.8× / 2.2× on A1–A3). CUSUM partially catches it at a 28.86% false-positive rate — reported as disqualifying, not buried." },
@@ -78,7 +78,7 @@ export default function UrbanSenseCase() {
 
         <h1 style={{ fontSize: "clamp(2.4rem, 7vw, 5rem)", fontWeight: 900, lineHeight: 1.05, letterSpacing: "-0.03em", margin: "0 0 24px" }}>
           UrbanSense<br />
-          <span style={{ color: C.accent }}>A digital twin for Casablanca</span>
+          <span style={{ color: C.accent }}>A real-time traffic twin, built as a team</span>
         </h1>
 
         <p style={{ fontSize: "clamp(1rem, 2vw, 1.2rem)", color: C.textSub, lineHeight: 1.7, maxWidth: 640, margin: "0 0 48px" }}>

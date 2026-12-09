@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { withMotion } from "@/lib/motion";
 import { useLang } from "@/components/providers/LangProvider";
@@ -9,8 +9,29 @@ import { useLens } from "@/components/providers/LensProvider";
 import { scrollToId } from "@/components/providers/SmoothScroll";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { LensToggle } from "@/components/ui/LensToggle";
+import { CountUp } from "@/components/ui/CountUp";
+import { IDENTITY } from "@/lib/identity";
+import { CV_URL } from "@/lib/content";
 
 const HeroScene = dynamic(() => import("@/components/three/HeroScene"), { ssr: false });
+
+/**
+ * WebGL only where it pays for itself: a wide screen with a mouse, and no
+ * Save-Data. On a phone scanned from the printed CV (slow hall 4G, mid-range
+ * CPU) the three.js chunk was the single biggest cost, so phones get the CSS
+ * aurora instead and never download it. Server snapshot is false, so the
+ * first paint is always the cheap aurora.
+ */
+const GL_QUERY = "(min-width: 901px) and (pointer: fine)";
+function subscribeGL(cb: () => void) {
+  const mq = window.matchMedia(GL_QUERY);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+}
+function getGL() {
+  const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
+  return window.matchMedia(GL_QUERY).matches && !nav.connection?.saveData;
+}
 
 export function Hero() {
   const { c } = useLang();
@@ -18,91 +39,85 @@ export function Hero() {
   const h = c.hero[lens];
   const [line, setLine] = useState(0);
   const rootRef = useRef<HTMLElement>(null);
+  const gl = useSyncExternalStore(subscribeGL, getGL, () => false);
 
   /**
-   * Entrance timeline. dependencies: [] on purpose — a lens or lang switch
-   * swaps the copy underneath an already-finished timeline, which is what we
-   * want. Re-running it would replay the headline on every toggle.
-   *
-   * Two deliberate targets:
-   *  - .hero-rotator, NOT .rot-line: the setInterval below toggles .on and
-   *    .rot-line has its own CSS transition. Inline opacity would fight it.
-   *  - .hero-cta, NOT the Magnetic wrapper: Magnetic writes el.style.transform
-   *    directly, so an entrance y on that element gets clobbered on first hover.
+   * The copy's entrance is CSS (.hero-in, staggered by --i), not GSAP: it runs
+   * from the first paint instead of after hydration, so the headline is no
+   * longer the slowest thing on the page (LCP was the GSAP-faded h1). GSAP
+   * keeps only the WebGL canvas, which arrives late by nature.
    */
   useGSAP(
     () => {
+      if (!gl) return;
       withMotion(() => {
-        const tl = gsap.timeline({ defaults: { ease: "siteOut" } });
-
-        // No overflow-mask line reveal here, deliberately. Each logical line
-        // wraps to 2+ visual lines at every realistic width (and the title
-        // length changes across EN/FR x business/technical), so a yPercent
-        // mask slides a ~176px block as one slab rather than reading as a
-        // line reveal. Per-visual-line masking would need SplitText, which
-        // re-anchors .grad-text's background-clip gradient and visibly bands.
-        tl.fromTo(
-          ".hero-line-in",
-          { opacity: 0, y: 22 },
-          { opacity: 1, y: 0, duration: 1, stagger: 0.09 },
-          0
-        );
-
-        tl.from(
-          [".hero-eyebrow", ".hero-lens", ".hero-rotator", ".hero-cta", ".hero-loc", ".hero-scroll"],
-          { y: 18, opacity: 0, duration: 0.9, stagger: 0.07 },
-          0.15
-        );
-
-        // The R3F canvas is dynamic(ssr:false) and may drop frames compiling
-        // shaders, so it gets its own tween rather than gating the copy.
-        // `from` (not `to`) because .hero-canvas is opacity 1 on desktop but
-        // 0.45 in the max-width:900px media query — this animates toward
-        // whichever the real computed value is, then clears the inline style.
-        tl.from(".hero-canvas", { opacity: 0, duration: 1.2, clearProps: "opacity" }, 0.2);
+        gsap.from(".hero-canvas canvas", { opacity: 0, duration: 1.2, ease: "siteOut", clearProps: "opacity" });
       });
     },
-    { scope: rootRef, dependencies: [] }
+    { scope: rootRef, dependencies: [gl] }
   );
-
-  // Reset the rotator when the lens flips so lines stay in range.
-  useEffect(() => {
-    setLine(0);
-  }, [lens]);
 
   useEffect(() => {
     const id = setInterval(() => setLine((l) => (l + 1) % h.lines.length), 3400);
     return () => clearInterval(id);
   }, [h.lines.length]);
 
+  const i = (n: number) => ({ "--i": n }) as React.CSSProperties;
+
   return (
     <header id="top" className="hero" ref={rootRef}>
       <div className="hero-canvas" aria-hidden>
-        <HeroScene />
+        {gl ? (
+          <HeroScene />
+        ) : (
+          <div className="hero-aurora">
+            <i />
+            <i />
+            <i />
+          </div>
+        )}
       </div>
 
       <div className="shell hero-grid">
         <div className="hero-copy">
-          <p
-            className="eyebrow hero-eyebrow"
-            style={{ display: "flex", gap: "0.6rem", alignItems: "center" }}
-          >
-            <span className="live-dot" style={{ position: "static" }} />
-            {h.roles.join("  ·  ")}
+          <p className="hero-avail hero-in" style={i(0)}>
+            <span className="live-dot" style={{ position: "static" }} aria-hidden />
+            {c.intro.availability}
           </p>
 
-          <div className="hero-lens">
+          <div className="hero-id hero-in" style={i(1)}>
+            <span className="hero-avatar">
+              <picture>
+                <source type="image/webp" srcSet="/img/oussama-192.webp 1x, /img/oussama-384.webp 2x" />
+                <img
+                  src="/img/oussama-192.jpg"
+                  srcSet="/img/oussama-192.jpg 1x, /img/oussama-384.jpg 2x"
+                  width={64}
+                  height={64}
+                  alt={IDENTITY.name}
+                  fetchPriority="high"
+                  decoding="async"
+                />
+              </picture>
+            </span>
+            <span className="hero-id-text">
+              <span className="hero-name font-display">{IDENTITY.name}</span>
+              <span className="hero-school">{c.intro.school}</span>
+            </span>
+          </div>
+
+          <div className="hero-lens hero-in" style={i(2)}>
             <LensToggle />
           </div>
 
           <h1 className="display hero-title">
-            <span className="hero-line">
+            <span className="hero-line hero-in" style={i(3)}>
               <span className="hero-line-in">
                 {h.title.pre1}
                 <span className="grad-text">{h.title.grad1}</span>
               </span>
             </span>
-            <span className="hero-line">
+            <span className="hero-line hero-in" style={i(4)}>
               <span className="hero-line-in">
                 {h.title.pre2}
                 <span className="grad-text">{h.title.grad2}</span>
@@ -110,55 +125,58 @@ export function Hero() {
             </span>
           </h1>
 
-          <div className="hero-rotator font-mono" aria-live="polite">
-            {h.lines.map((l, i) => (
-              <span key={l} className={`rot-line ${i === line ? "on" : ""}`}>
+          <div className="hero-rotator font-mono hero-in" style={i(5)} aria-live="polite">
+            {h.lines.map((l, k) => (
+              <span key={l} className={`rot-line ${k === line % h.lines.length ? "on" : ""}`}>
                 {l}
               </span>
             ))}
           </div>
 
-          <div className="hero-cta">
+          <div className="hero-cta hero-in" style={i(6)}>
             <Magnetic strength={0.3}>
               <a
-                href="#work"
+                href="#glance"
                 onClick={(e) => {
                   e.preventDefault();
-                  scrollToId("#work");
+                  scrollToId("#glance");
                 }}
                 className="btn btn-primary"
                 data-cursor
               >
                 {c.hero.cta1}
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                  <path
-                    d="M4 12L12 4M12 4H6M12 4V10"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
+                  <path d="M8 3v10M8 13l-4-4M8 13l4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </a>
             </Magnetic>
-            <a
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToId("#contact");
-              }}
-              className="btn btn-ghost"
-              data-cursor
-            >
-              {c.hero.cta2}
+            <a href={CV_URL} download className="btn btn-ghost" data-cursor>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
+                <path d="M4 2.5h5l3 3v8H4z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+                <path d="M6.2 9.6h3.6M6.2 11.6h3.6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+              </svg>
+              {c.intro.cv}
             </a>
           </div>
 
-          <p className="hero-loc font-mono">{c.hero.location}</p>
+          <ul className="hero-proofs hero-in" style={i(7)}>
+            {c.intro.proofs.map((p) => (
+              <li key={p.label}>
+                <strong className="font-display">
+                  <CountUp value={p.value} duration={1.4} />
+                </strong>
+                <span className="proof-label">{p.label}</span>
+              </li>
+            ))}
+          </ul>
+
+          <p className="hero-loc font-mono hero-in" style={i(8)}>
+            {c.hero.location}
+          </p>
         </div>
       </div>
 
-      <button className="hero-scroll" onClick={() => scrollToId("#approach")} aria-label="Scroll down">
+      <button className="hero-scroll" onClick={() => scrollToId("#glance")} aria-label="Scroll down">
         <span className="scroll-cue">
           <span />
         </span>

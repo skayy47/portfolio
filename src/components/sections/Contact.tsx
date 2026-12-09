@@ -4,6 +4,7 @@ import { useLang } from "@/components/providers/LangProvider";
 import { IDENTITY } from "@/lib/identity";
 import { Reveal } from "@/components/ui/Reveal";
 import { Magnetic } from "@/components/ui/Magnetic";
+import { CV_URL } from "@/lib/content";
 
 export function Contact() {
   const { c } = useLang();
@@ -27,6 +28,9 @@ export function Contact() {
                   {IDENTITY.email}
                 </a>
               </Magnetic>
+              <a href={CV_URL} download className="btn btn-ghost" data-cursor>
+                {c.contact.cv}
+              </a>
               <a href={IDENTITY.socials.github} target="_blank" rel="noopener noreferrer" className="btn btn-ghost" data-cursor>
                 GitHub
               </a>

@@ -61,6 +61,23 @@ export const PROJECT_BASE: ProjectBase[] = [
   },
 ];
 
+export type GlanceBadge = "live" | "pfa" | "school";
+
+export interface GlanceTile {
+  id: string;
+  name: string;
+  outcome: string;
+  metric: string;
+  metricLabel: string;
+  badge: GlanceBadge;
+  /** Internal case study (/work/...) or an external repo. */
+  href: string;
+  wide?: boolean;
+}
+
+/** Web copy of the printed CV (variant A). No phone number: the page is public. */
+export const CV_URL = "/cv/Oussama-Skia-CV.pdf";
+
 export interface JourneyStep {
   year: string;
   title: string;
@@ -169,7 +186,23 @@ export interface SiteContent {
   moreWork: { eyebrow: string; title: { pre: string; grad: string }; lead: string };
   more: { id: string; name: string; kicker: string; blurb: Record<Lens, string>; metric: string; tech: string[]; liveUrl: string; codeUrl?: string }[];
   stats: { value: string; label: string }[];
-  contact: { eyebrow: string; title: { pre: string; grad: string }; lead: string; cta: string };
+  contact: { eyebrow: string; title: { pre: string; grad: string }; lead: string; cta: string; cv: string };
+  /** Who + what he wants, for a recruiter who just scanned the QR on the printed CV. */
+  intro: {
+    availability: string;
+    school: string;
+    cv: string;
+    proofs: { value: number; label: string }[];
+  };
+  /** Every project in one screen: one true number each, tap for the case study. */
+  glance: {
+    eyebrow: string;
+    title: { pre: string; grad: string };
+    lead: string;
+    badges: Record<GlanceBadge, string>;
+    tiles: GlanceTile[];
+  };
+  dock: { label: string; cv: string; email: string };
   footer: { quote: string; built: string };
   systemsMap: {
     stages: { data: string; memory: string; agents: string };
@@ -474,9 +507,36 @@ export const CONTENT: Record<Locale, SiteContent> = {
     contact: {
       eyebrow: "Contact",
       title: { pre: "Let’s build something\n", grad: "that actually ships." },
-      lead: "Looking for a 6-month end-of-study internship (PFE) from early February 2027, then AI / ML engineering roles. Based in Casablanca, open to relocation in Morocco and abroad.",
+      lead: "Looking for a 4–6 month end-of-study internship (PFE) from early February 2027, then AI / ML engineering roles. Based in Casablanca, open to relocation in Morocco and abroad.",
       cta: "Get in touch",
+      cv: "Download CV",
     },
+    intro: {
+      availability: "Open to a 4–6 month final-year internship (PFE) · from February 2027",
+      school: "Big Data & AI engineering student · ISGA Casablanca",
+      cv: "Download CV",
+      proofs: [
+        { value: 6, label: "AI & data apps live" },
+        { value: 231, label: "automated tests" },
+        { value: 3, label: "months AI & cloud internship" },
+      ],
+    },
+    glance: {
+      eyebrow: "At a glance",
+      title: { pre: "Seven projects, ", grad: "one true number each." },
+      lead: "Every figure below is measured and matches my CV. Tap a project for the full case study.",
+      badges: { live: "Live", pfa: "Final-year project", school: "ISGA project" },
+      tiles: [
+        { id: "nexus", name: "nexus", outcome: "AI assistant that answers from a company’s documents and cites its sources.", metric: "0.90", metricLabel: "context recall · 147 tests", badge: "live", href: "/work/nexus" },
+        { id: "maestro", name: "MAESTRO", outcome: "Multi-agent platform: one request in, finished work out.", metric: "84/84", metricLabel: "tests passing", badge: "live", href: "/work/maestro" },
+        { id: "credit", name: "Credit risk", outcome: "Calibrated, explainable default score on 307,000 loan files.", metric: "0.775", metricLabel: "AUC · Brier 0.067", badge: "live", href: "/work/credit" },
+        { id: "urbansense", name: "UrbanSense", outcome: "Real-time traffic digital twin: streaming + 15-minute forecast.", metric: "< 0.87 s", metricLabel: "for 95 % of messages", badge: "pfa", href: "/work/urbansense" },
+        { id: "walmart", name: "Walmart sales", outcome: "Weekly sales forecast for 45 stores + a 4-page Power BI report.", metric: "2.17 %", metricLabel: "error (MAPE)", badge: "live", href: "/work/walmart" },
+        { id: "aura", name: "AURA", outcome: "Ask questions about any data file in plain English or French.", metric: "55/55", metricLabel: "end-to-end checks", badge: "live", href: "/work/aura" },
+        { id: "bi", name: "La loterie de la pluie", outcome: "Full BI chain: SSIS → SQL Server → SSAS → Tableau, 19 countries.", metric: "4.2 M", metricLabel: "rows · 18/18 quality checks", badge: "school", href: "https://github.com/skayy47/loterie-de-la-pluie", wide: true },
+      ],
+    },
+    dock: { label: "Quick contact", cv: "CV", email: "Email" },
     footer: { quote: "“Every artifact is verifiable. Every system ships.”", built: "Built with Next.js · React Three Fiber · GSAP" },
   },
 
@@ -743,7 +803,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
           business:
             "Prédit les ventes de la semaine à venir pour 45 magasins, magasin par magasin, à environ 2 % près du réel — avec un tableau de bord lisible par un responsable sans aide.",
         },
-        metric: "2,17 % MAPE · Prophet",
+        metric: "2,17 % MAPE · Prophet",
         tech: ["Prophet", "XGBoost", "Optuna", "Power BI", "Streamlit"],
         liveUrl: "https://walmart-sales-forecasting-skay.streamlit.app",
         codeUrl: "https://github.com/skayy47/walmart-sales-forecasting",
@@ -774,9 +834,36 @@ export const CONTENT: Record<Locale, SiteContent> = {
     contact: {
       eyebrow: "Contact",
       title: { pre: "Construisons quelque chose\n", grad: "qui livre vraiment." },
-      lead: "Je recherche un stage de fin d’études (PFE) de 6 mois à partir de début février 2027, puis des postes d’ingénierie IA / ML. Basé à Casablanca, mobile partout au Maroc et à l’international.",
+      lead: "Je recherche un stage de fin d’études (PFE) de 4 à 6 mois à partir de début février 2027, puis des postes d’ingénierie IA / ML. Basé à Casablanca, mobile partout au Maroc et à l’international.",
       cta: "Me contacter",
+      cv: "Télécharger le CV",
     },
+    intro: {
+      availability: "Disponible · PFE de 4 à 6 mois · dès février 2027",
+      school: "Élève-ingénieur Big Data & IA · ISGA Casablanca",
+      cv: "Télécharger le CV",
+      proofs: [
+        { value: 6, label: "applications IA & data en ligne" },
+        { value: 231, label: "tests automatisés" },
+        { value: 3, label: "mois de stage IA & Cloud" },
+      ],
+    },
+    glance: {
+      eyebrow: "En bref",
+      title: { pre: "Sept projets, ", grad: "un vrai chiffre chacun." },
+      lead: "Chaque chiffre est mesuré et identique à mon CV. Touchez un projet pour l’étude de cas complète.",
+      badges: { live: "En ligne", pfa: "PFA", school: "Projet ISGA" },
+      tiles: [
+        { id: "nexus", name: "nexus", outcome: "Assistant IA qui répond à partir des documents d’une entreprise, en citant ses sources.", metric: "0,90", metricLabel: "rappel de contexte · 147 tests", badge: "live", href: "/work/nexus" },
+        { id: "maestro", name: "MAESTRO", outcome: "Plateforme multi-agents : une demande en entrée, un travail fini en sortie.", metric: "84/84", metricLabel: "tests au vert", badge: "live", href: "/work/maestro" },
+        { id: "credit", name: "Risque de crédit", outcome: "Score de défaut calibré et expliqué sur 307 000 dossiers.", metric: "0,775", metricLabel: "AUC · Brier 0,067", badge: "live", href: "/work/credit" },
+        { id: "urbansense", name: "UrbanSense", outcome: "Jumeau numérique du trafic : streaming temps réel + prévision à 15 min.", metric: "< 0,87 s", metricLabel: "pour 95 % des messages", badge: "pfa", href: "/work/urbansense" },
+        { id: "walmart", name: "Ventes Walmart", outcome: "Prévision hebdomadaire de 45 magasins + rapport Power BI de 4 pages.", metric: "2,17 %", metricLabel: "d’erreur (MAPE)", badge: "live", href: "/work/walmart" },
+        { id: "aura", name: "AURA", outcome: "Poser des questions en français ou en anglais sur n’importe quel fichier de données.", metric: "55/55", metricLabel: "contrôles de bout en bout", badge: "live", href: "/work/aura" },
+        { id: "bi", name: "La loterie de la pluie", outcome: "Chaîne BI complète : SSIS → SQL Server → SSAS → Tableau, 19 pays.", metric: "4,2 M", metricLabel: "lignes · 18/18 contrôles qualité", badge: "school", href: "https://github.com/skayy47/loterie-de-la-pluie", wide: true },
+      ],
+    },
+    dock: { label: "Contact rapide", cv: "CV", email: "E-mail" },
     footer: { quote: "« Chaque artefact est vérifiable. Chaque système se déploie. »", built: "Conçu avec Next.js · React Three Fiber · GSAP" },
   },
 };

@@ -1,0 +1,517 @@
+/* ================================================================== *
+ *  Recruiter layer (12-09): hero identity, "En bref" tiles, phone dock.
+ *  Built for the visitor who scanned the QR on the printed CV: a phone,
+ *  hall 4G, 20 seconds. Motion = feedback and hierarchy, transform and
+ *  opacity only, all of it off under prefers-reduced-motion.
+ * ================================================================== */
+
+/* ---- Hero entrance: CSS, from the first paint ---------------------- */
+.js-motion .hero-in {
+  animation: heroIn 0.85s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 65ms + 40ms);
+}
+@keyframes heroIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---- Availability chip -------------------------------------------- */
+.hero-avail {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.95rem 0.45rem 0.75rem;
+  border-radius: 99px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-2);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+/* ---- Identity: photo + name + school -------------------------------- */
+.hero-id {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  margin-top: 1.25rem;
+}
+.hero-avatar {
+  position: relative;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  isolation: isolate;
+}
+/* Aurora ring: a conic gradient spun by transform (compositor-only). */
+.hero-avatar::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--accent), var(--accent-2), var(--accent-3), var(--accent));
+  z-index: -1;
+  animation: ringSpin 7s linear infinite;
+}
+.hero-avatar::after {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--glow), transparent);
+  z-index: -2;
+  opacity: 0.9;
+}
+.hero-avatar img {
+  display: block;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2.5px solid var(--bg);
+  background: var(--surface-2);
+}
+@keyframes ringSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.hero-id-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.hero-name {
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.hero-school {
+  margin-top: 0.2rem;
+  font-size: 0.9rem;
+  color: var(--text-soft);
+  line-height: 1.35;
+}
+
+/* ---- Proof strip ---------------------------------------------------- */
+.hero-proofs {
+  list-style: none;
+  margin: 1.7rem 0 1.2rem;
+  padding: 1.1rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, max-content));
+  gap: clamp(1.1rem, 4vw, 2.6rem);
+  border-top: 1px solid var(--border);
+  max-width: 560px;
+}
+.hero-proofs li {
+  min-width: 0;
+}
+.hero-proofs strong {
+  display: block;
+  font-weight: 800;
+  font-size: clamp(1.7rem, 4.6vw, 2.3rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.hero-proofs .proof-label {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--text-soft);
+  max-width: 15ch;
+}
+
+/* ---- CSS aurora (phones, Save-Data, reduced WebGL) ------------------ */
+.hero-aurora {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  animation: auroraFade 1.4s var(--ease) both;
+}
+.hero-aurora i {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(46px);
+  opacity: 0.6;
+  will-change: transform;
+}
+.hero-aurora i:nth-child(1) {
+  width: 62%;
+  aspect-ratio: 1;
+  left: -6%;
+  top: 10%;
+  background: var(--bloom-1);
+  animation: auroraA 15s var(--ease) infinite alternate;
+}
+.hero-aurora i:nth-child(2) {
+  width: 52%;
+  aspect-ratio: 1;
+  right: -8%;
+  top: 34%;
+  background: var(--bloom-2);
+  animation: auroraB 18s var(--ease) infinite alternate;
+}
+.hero-aurora i:nth-child(3) {
+  width: 46%;
+  aspect-ratio: 1;
+  left: 24%;
+  bottom: -4%;
+  background: var(--bloom-3);
+  animation: auroraC 21s var(--ease) infinite alternate;
+}
+@keyframes auroraFade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes auroraA {
+  to {
+    transform: translate3d(22%, 10%, 0) scale(1.12);
+  }
+}
+@keyframes auroraB {
+  to {
+    transform: translate3d(-18%, -12%, 0) scale(0.9);
+  }
+}
+@keyframes auroraC {
+  to {
+    transform: translate3d(-14%, -18%, 0) scale(1.18);
+  }
+}
+
+/* ---- Hero on phones ------------------------------------------------- */
+@media (max-width: 640px) {
+  .hero {
+    align-items: flex-start;
+    min-height: auto;
+    padding-top: 5.6rem;
+    padding-bottom: 2.6rem;
+  }
+  /* The lens switch is repeated at the head of the work section. */
+  .hero-lens,
+  .hero-loc,
+  .hero-scroll {
+    display: none;
+  }
+  .hero-title {
+    font-size: clamp(2.05rem, 9.6vw, 2.6rem);
+    margin: 1.1rem 0 0.9rem;
+  }
+  .hero-cta {
+    margin: 1.3rem 0 0;
+    gap: 0.6rem;
+  }
+  .hero-cta > * {
+    flex: 1 1 auto;
+  }
+  .hero-cta .btn {
+    width: 100%;
+    justify-content: center;
+    padding: 0 1rem;
+  }
+  .hero-proofs {
+    margin-top: 1.5rem;
+    gap: 1rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .hero-avail {
+    font-size: 0.78rem;
+  }
+}
+
+/* ---- En bref: project tiles ----------------------------------------- */
+.glance-section {
+  padding-top: clamp(3rem, 7vw, 6rem);
+}
+.glance-grid {
+  list-style: none;
+  margin: 2.4rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 1rem;
+}
+.glance-li.is-wide {
+  grid-column: 1 / -1;
+}
+.glance-reveal {
+  height: 100%;
+}
+.glance-tile {
+  --mx: 50%;
+  --my: 0%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.25rem 1.3rem 1.2rem;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  color: var(--ink);
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.35s var(--ease),
+    box-shadow 0.35s var(--ease),
+    border-color 0.35s var(--ease);
+}
+/* Pointer spotlight (desktop). */
+.glance-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(260px circle at var(--mx) var(--my), color-mix(in oklab, var(--accent) 18%, transparent), transparent 72%);
+  opacity: 0;
+  transition: opacity 0.35s var(--ease);
+}
+.glance-tile:active {
+  transform: scale(0.985);
+  transition-duration: 0.12s;
+}
+.glance-tile:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .glance-tile:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-2);
+    box-shadow: var(--shadow-lift);
+  }
+  .glance-tile:hover::before {
+    opacity: 1;
+  }
+  .glance-tile:hover .glance-go {
+    transform: translate(2px, -2px);
+    background: var(--ink);
+    color: var(--bg);
+  }
+}
+.glance-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+.glance-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.28rem 0.66rem;
+  border-radius: 99px;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.glance-badge i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-2);
+}
+.glance-badge.b-live i {
+  background: #21c776;
+  animation: livePulse 2s infinite;
+}
+.glance-badge.b-school i {
+  background: var(--accent-3);
+}
+.glance-go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border-2);
+  color: var(--ink);
+  transition:
+    transform 0.35s var(--ease),
+    background 0.35s var(--ease),
+    color 0.35s var(--ease);
+}
+.glance-name {
+  margin: 0.95rem 0 0.3rem;
+  font-size: 1.32rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.glance-outcome {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.glance-metric {
+  margin-top: auto;
+  padding-top: 1rem;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.65rem;
+}
+.glance-metric strong {
+  font-size: clamp(1.75rem, 5vw, 2.1rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.glance-metric em {
+  font-style: normal;
+  font-size: 0.8rem;
+  color: var(--text-soft);
+  line-height: 1.3;
+}
+/* The one non-live project spans the row and reads as a strip. */
+@media (min-width: 720px) {
+  .is-wide .glance-tile {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      "top top top"
+      "name outcome metric";
+    align-items: center;
+    column-gap: 1.6rem;
+  }
+  .is-wide .glance-top {
+    grid-area: top;
+  }
+  .is-wide .glance-name {
+    grid-area: name;
+    margin: 0.6rem 0 0;
+  }
+  .is-wide .glance-outcome {
+    grid-area: outcome;
+    margin-top: 0.6rem;
+  }
+  .is-wide .glance-metric {
+    grid-area: metric;
+    margin-top: 0.6rem;
+    padding-top: 0;
+  }
+}
+
+/* ---- Phone contact dock --------------------------------------------- */
+.action-dock {
+  display: none;
+}
+@media (max-width: 900px) {
+  .action-dock {
+    position: fixed;
+    left: 50%;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+    z-index: 95;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.35rem;
+    border-radius: 99px;
+    background: color-mix(in oklab, var(--surface-2) 90%, transparent);
+    backdrop-filter: blur(20px) saturate(170%);
+    -webkit-backdrop-filter: blur(20px) saturate(170%);
+    border: 1px solid var(--border-2);
+    box-shadow: 0 20px 50px -18px rgba(11, 16, 32, 0.45);
+    opacity: 0;
+    transform: translate3d(-50%, 150%, 0);
+    /* Slight overshoot: the dock lands like it has weight. Exit is faster. */
+    transition:
+      transform 0.32s cubic-bezier(0.4, 0, 1, 1),
+      opacity 0.24s var(--ease);
+  }
+  .action-dock[data-show="true"] {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0);
+    transition:
+      transform 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.14),
+      opacity 0.3s var(--ease);
+  }
+  .action-dock a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-width: 48px;
+    height: 48px;
+    border-radius: 99px;
+    color: var(--ink);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.14s var(--ease), background 0.2s var(--ease);
+  }
+  .action-dock a:active {
+    transform: scale(0.9);
+    background: var(--surface);
+  }
+  .action-dock .dock-cv {
+    padding: 0 1.15rem 0 1rem;
+    background: var(--ink);
+    color: var(--bg);
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+  .action-dock .dock-cv:active {
+    background: var(--ink);
+  }
+  /* The palette toy is a desktop flourish; on a phone it sat on the content. */
+  .palette-dock {
+    display: none;
+  }
+}
+
+/* ---- Reduced motion ------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero-in {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .hero-avatar::before,
+  .hero-aurora,
+  .hero-aurora i,
+  .glance-badge.b-live i {
+    animation: none !important;
+  }
+  .action-dock,
+  .action-dock[data-show="true"] {
+    transition: opacity 0.01s !important;
+  }
+}
+
+/* The dock floats over the last screen: keep the footer clear of it. */
+@media (max-width: 900px) {
+  .site-footer-pad {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}

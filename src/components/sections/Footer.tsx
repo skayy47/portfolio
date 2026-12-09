@@ -7,7 +7,7 @@ import { IDENTITY } from "@/lib/identity";
 export function Footer() {
   const { c } = useLang();
   return (
-    <footer className="footer">
+    <footer className="footer site-footer-pad">
       <div className="shell footer-inner">
         <div className="footer-brand">
           <span className="brand">

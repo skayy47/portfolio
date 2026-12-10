@@ -6,7 +6,7 @@ import { Reveal } from "@/components/ui/Reveal";
 
 const REPO = "https://github.com/skayy47/loterie-de-la-pluie";
 const STEP_MS = 6500;
-const img = (id: string, w: 800 | 1600) => `/img/tableau/${id}-${w}.webp`;
+const img = (id: string, w: 800 | 1600, ext: "webp" | "jpg" = "webp") => `/img/tableau/${id}-${w}.${ext}`;
 const RM = "(prefers-reduced-motion: reduce)";
 const subRM = (cb: () => void) => {
   const m = window.matchMedia(RM);
@@ -94,7 +94,9 @@ export function Dashboards() {
           </ol>
         </Reveal>
 
-        <Reveal delay={140} className="dash-viewer">
+        {/* Not a <Reveal>: the dashboards are the point of the section, so they
+            must never depend on a scroll animation firing to become visible. */}
+        <div className="dash-viewer">
           <div className="dash-tabs" role="tablist" aria-label={d.title.grad} onKeyDown={onKey}>
             {d.items.map((t, k) => (
               <button
@@ -132,21 +134,26 @@ export function Dashboards() {
               </div>
               <div className="dash-frame">
                 {d.items.map((t, k) => (
-                  // eslint-disable-next-line @next/next/no-img-element -- static 1600x900 exports, two widths via srcSet
-                  <img
-                    key={t.id}
-                    src={img(t.id, 800)}
-                    srcSet={`${img(t.id, 800)} 800w, ${img(t.id, 1600)} 1600w`}
-                    sizes="(max-width: 900px) 100vw, 760px"
-                    width={1600}
-                    height={900}
-                    loading="lazy"
-                    decoding="async"
-                    alt={`${t.title}. ${t.caption}`}
-                    className={k === active ? "is-on" : ""}
-                    aria-hidden={k !== active}
-                    draggable={false}
-                  />
+                  // <picture>: WebP where supported, JPEG everywhere else. Eager,
+                  // not lazy: five small files, and lazy loading of stacked,
+                  // transparent images is where some mobile browsers fail.
+                  <picture key={t.id}>
+                    <source type="image/webp" srcSet={`${img(t.id, 800)} 800w, ${img(t.id, 1600)} 1600w`} sizes="(max-width: 900px) 100vw, 760px" />
+                    <img
+                      src={img(t.id, 800, "jpg")}
+                      srcSet={`${img(t.id, 800, "jpg")} 800w, ${img(t.id, 1600, "jpg")} 1600w`}
+                      sizes="(max-width: 900px) 100vw, 760px"
+                      width={1600}
+                      height={900}
+                      loading="eager"
+                      decoding="async"
+                      fetchPriority={k === 0 ? "high" : "low"}
+                      alt={`${t.title}. ${t.caption}`}
+                      className={k === active ? "is-on" : ""}
+                      aria-hidden={k !== active}
+                      draggable={false}
+                    />
+                  </picture>
                 ))}
               </div>
             </figure>
@@ -162,13 +169,13 @@ export function Dashboards() {
                 </p>
               </div>
               <div className="dash-links">
-                <a href={img(it.id, 1600)} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">{d.open}</a>
+                <a href={img(it.id, 1600, "jpg")} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">{d.open}</a>
                 <a href={REPO} target="_blank" rel="noopener noreferrer" className="dash-repo">{d.repo} →</a>
               </div>
               {auto && !reduced && <p className="dash-auto">{d.auto}</p>}
             </div>
           </div>
-        </Reveal>
+        </div>
 
         <Reveal delay={60}>
           <ul className="dash-facts">

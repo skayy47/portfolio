@@ -553,7 +553,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
         { id: "credit", cat: "ml", name: "Credit risk", outcome: "Calibrated, explainable default score on 307,000 loan files.", metric: "0.775", metricLabel: "AUC · Brier 0.067", badge: "live", href: "/work/credit" },
         { id: "walmart", cat: "ml", name: "Walmart sales", outcome: "Weekly sales forecast for 45 stores + a 4-page Power BI report.", metric: "2.17 %", metricLabel: "error (MAPE)", badge: "live", href: "/work/walmart" },
         { id: "urbansense", cat: "ml", name: "UrbanSense", outcome: "Real-time traffic digital twin: streaming + 15-minute forecast.", metric: "< 0.87 s", metricLabel: "for 95 % of messages", badge: "pfa", href: "/work/urbansense" },
-        { id: "bi", cat: "bi", name: "La loterie de la pluie", outcome: "Full BI chain: SSIS → SQL Server star schema → Tableau, 19 countries.", metric: "4.2 M", metricLabel: "rows · 18/18 quality checks", badge: "school", href: "#dashboards", wide: true },
+        { id: "bi", cat: "bi", name: "La loterie de la pluie", outcome: "Full BI chain: SSIS → SQL Server → SSAS → Tableau, 19 countries.", metric: "4.2 M", metricLabel: "rows · 18/18 quality checks", badge: "school", href: "#dashboards", wide: true },
       ],
     },
     dashboards: {
@@ -904,7 +904,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
         { id: "credit", cat: "ml", name: "Risque de crédit", outcome: "Score de défaut calibré et expliqué sur 307 000 dossiers.", metric: "0,775", metricLabel: "AUC · Brier 0,067", badge: "live", href: "/work/credit" },
         { id: "walmart", cat: "ml", name: "Ventes Walmart", outcome: "Prévision hebdomadaire de 45 magasins + rapport Power BI de 4 pages.", metric: "2,17 %", metricLabel: "d’erreur (MAPE)", badge: "live", href: "/work/walmart" },
         { id: "urbansense", cat: "ml", name: "UrbanSense", outcome: "Jumeau numérique du trafic : streaming temps réel + prévision à 15 min.", metric: "< 0,87 s", metricLabel: "pour 95 % des messages", badge: "pfa", href: "/work/urbansense" },
-        { id: "bi", cat: "bi", name: "La loterie de la pluie", outcome: "Chaîne BI complète : SSIS → modèle en étoile SQL Server → Tableau, 19 pays.", metric: "4,2 M", metricLabel: "lignes · 18/18 contrôles qualité", badge: "school", href: "#dashboards", wide: true },
+        { id: "bi", cat: "bi", name: "La loterie de la pluie", outcome: "Chaîne BI complète : SSIS → SQL Server → SSAS → Tableau, 19 pays.", metric: "4,2 M", metricLabel: "lignes · 18/18 contrôles qualité", badge: "school", href: "#dashboards", wide: true },
       ],
     },
     dashboards: {

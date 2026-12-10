@@ -821,3 +821,119 @@
     animation: none !important;
   }
 }
+
+/* ---- Project index: filters + staged entrance ------------------------ */
+.glance-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.8rem;
+}
+.glance-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.55rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-soft);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    transform 0.12s var(--ease);
+}
+.glance-filter:active {
+  transform: scale(0.96);
+}
+.glance-filter:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.glance-filter.is-on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+.glance-count {
+  min-width: 1.35rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, currentColor 12%, transparent);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+@media (hover: hover) and (pointer: fine) {
+  .glance-filter:not(.is-on):hover {
+    border-color: color-mix(in oklab, var(--accent) 45%, var(--border));
+    color: var(--ink);
+  }
+}
+.glance-stage .glance-grid {
+  margin-top: 1.2rem;
+}
+/* Hidden only when JS runs; without it the tiles simply show. */
+.js-motion .glance-stage:not(.is-in) .glance-li {
+  opacity: 0;
+}
+.glance-stage.is-in .glance-li {
+  animation: glanceIn 0.5s var(--ease) both;
+  animation-delay: calc(var(--k, 0) * 45ms);
+}
+@keyframes glanceIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---- More projects: long write-ups fold on phones ------------------- */
+.more-fold-btn {
+  display: none;
+}
+@media (max-width: 700px) {
+  .more-blurb.is-folded {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
+    line-clamp: 5;
+    overflow: hidden;
+    flex: none;
+  }
+  .more-fold-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    align-self: flex-start;
+    min-height: 44px;
+    margin: 0.1rem 0 0.4rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glance-stage.is-in .glance-li {
+    animation: none;
+  }
+  .js-motion .glance-stage:not(.is-in) .glance-li {
+    opacity: 1;
+  }
+}

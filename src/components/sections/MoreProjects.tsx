@@ -1,12 +1,42 @@
 "use client";
 
+import { useId, useState } from "react";
 import Link from "next/link";
 import { useLang } from "@/components/providers/LangProvider";
 import { useLens } from "@/components/providers/LensProvider";
 import { Reveal } from "@/components/ui/Reveal";
+import { ScrollTrigger } from "@/lib/gsap";
 import { CASE_ORDER, type CaseSlug } from "./CaseNav";
 
 const hasCaseStudy = (id: string): id is CaseSlug => (CASE_ORDER as readonly string[]).includes(id);
+
+/**
+ * On a phone these write-ups run 12+ lines each, which buried the buttons and
+ * the next project. Below 700px they fold to five lines behind a toggle; the
+ * full text stays in the DOM (screen readers and search get all of it).
+ */
+function Blurb({ text }: { text: string }) {
+  const { c } = useLang();
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  return (
+    <>
+      <p id={id} className={open ? "more-blurb" : "more-blurb is-folded"}>
+        {text}
+      </p>
+      <button type="button" className="more-fold-btn font-mono" aria-expanded={open} aria-controls={id} onClick={() => {
+          setOpen((o) => !o);
+          // Height changed: every ScrollTrigger below is now stale.
+          requestAnimationFrame(() => ScrollTrigger.refresh());
+        }}>
+        {open ? c.ui.readLess : c.ui.readMore}
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden style={{ transform: open ? "rotate(180deg)" : undefined, transition: "transform .25s" }}>
+          <path d="M3 6l5 5 5-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
+    </>
+  );
+}
 
 export function MoreProjects() {
   const { c } = useLang();
@@ -39,7 +69,7 @@ export function MoreProjects() {
                   </div>
                 </div>
 
-                <p className="more-blurb">{m.blurb[lens]}</p>
+                <Blurb text={m.blurb[lens]} />
 
                 <div className="more-meta">
                   <span className="metric-chip font-mono">{m.metric}</span>

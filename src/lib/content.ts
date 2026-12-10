@@ -63,8 +63,12 @@ export const PROJECT_BASE: ProjectBase[] = [
 
 export type GlanceBadge = "live" | "pfa" | "school";
 
+export type GlanceCat = "ai" | "ml" | "bi";
+
 export interface GlanceTile {
   id: string;
+  /** Filter group in the index: AI & agents / Data & ML / BI. */
+  cat: GlanceCat;
   name: string;
   outcome: string;
   metric: string;
@@ -200,6 +204,8 @@ export interface SiteContent {
     title: { pre: string; grad: string };
     lead: string;
     badges: Record<GlanceBadge, string>;
+    filterLabel: string;
+    filters: Record<"all" | GlanceCat, string>;
     tiles: GlanceTile[];
   };
   dashboards: {
@@ -538,14 +544,16 @@ export const CONTENT: Record<Locale, SiteContent> = {
       title: { pre: "Seven projects, ", grad: "one true number each." },
       lead: "Every figure below is measured and matches my CV. Tap a project for the full case study.",
       badges: { live: "Live", pfa: "Final-year project", school: "ISGA project" },
+      filterLabel: "Filter projects",
+      filters: { all: "All", ai: "AI & agents", ml: "Data & ML", bi: "BI" },
       tiles: [
-        { id: "nexus", name: "nexus", outcome: "AI assistant that answers from a company’s documents and cites its sources.", metric: "0.90", metricLabel: "context recall · 147 tests", badge: "live", href: "/work/nexus" },
-        { id: "maestro", name: "MAESTRO", outcome: "Multi-agent platform: one request in, finished work out.", metric: "84/84", metricLabel: "tests passing", badge: "live", href: "/work/maestro" },
-        { id: "credit", name: "Credit risk", outcome: "Calibrated, explainable default score on 307,000 loan files.", metric: "0.775", metricLabel: "AUC · Brier 0.067", badge: "live", href: "/work/credit" },
-        { id: "urbansense", name: "UrbanSense", outcome: "Real-time traffic digital twin: streaming + 15-minute forecast.", metric: "< 0.87 s", metricLabel: "for 95 % of messages", badge: "pfa", href: "/work/urbansense" },
-        { id: "walmart", name: "Walmart sales", outcome: "Weekly sales forecast for 45 stores + a 4-page Power BI report.", metric: "2.17 %", metricLabel: "error (MAPE)", badge: "live", href: "/work/walmart" },
-        { id: "aura", name: "AURA", outcome: "Ask questions about any data file in plain English or French.", metric: "55/55", metricLabel: "end-to-end checks", badge: "live", href: "/work/aura" },
-        { id: "bi", name: "La loterie de la pluie", outcome: "Full BI chain: SSIS → SQL Server → SSAS → Tableau, 19 countries.", metric: "4.2 M", metricLabel: "rows · 18/18 quality checks", badge: "school", href: "https://github.com/skayy47/loterie-de-la-pluie", wide: true },
+        { id: "nexus", cat: "ai", name: "nexus", outcome: "AI assistant that answers from a company’s documents and cites its sources.", metric: "0.90", metricLabel: "context recall · 147 tests", badge: "live", href: "/work/nexus" },
+        { id: "maestro", cat: "ai", name: "MAESTRO", outcome: "Multi-agent platform: one request in, finished work out.", metric: "84/84", metricLabel: "tests passing", badge: "live", href: "/work/maestro" },
+        { id: "aura", cat: "ai", name: "AURA", outcome: "Ask questions about any data file in plain English or French.", metric: "55/55", metricLabel: "end-to-end checks", badge: "live", href: "/work/aura" },
+        { id: "credit", cat: "ml", name: "Credit risk", outcome: "Calibrated, explainable default score on 307,000 loan files.", metric: "0.775", metricLabel: "AUC · Brier 0.067", badge: "live", href: "/work/credit" },
+        { id: "walmart", cat: "ml", name: "Walmart sales", outcome: "Weekly sales forecast for 45 stores + a 4-page Power BI report.", metric: "2.17 %", metricLabel: "error (MAPE)", badge: "live", href: "/work/walmart" },
+        { id: "urbansense", cat: "ml", name: "UrbanSense", outcome: "Real-time traffic digital twin: streaming + 15-minute forecast.", metric: "< 0.87 s", metricLabel: "for 95 % of messages", badge: "pfa", href: "/work/urbansense" },
+        { id: "bi", cat: "bi", name: "La loterie de la pluie", outcome: "Full BI chain: SSIS → SQL Server star schema → Tableau, 19 countries.", metric: "4.2 M", metricLabel: "rows · 18/18 quality checks", badge: "school", href: "#dashboards", wide: true },
       ],
     },
     dashboards: {
@@ -887,14 +895,16 @@ export const CONTENT: Record<Locale, SiteContent> = {
       title: { pre: "Sept projets, ", grad: "un vrai chiffre chacun." },
       lead: "Chaque chiffre est mesuré et identique à mon CV. Touchez un projet pour l’étude de cas complète.",
       badges: { live: "En ligne", pfa: "PFA", school: "Projet ISGA" },
+      filterLabel: "Filtrer les projets",
+      filters: { all: "Tout", ai: "IA & agents", ml: "Data & ML", bi: "BI" },
       tiles: [
-        { id: "nexus", name: "nexus", outcome: "Assistant IA qui répond à partir des documents d’une entreprise, en citant ses sources.", metric: "0,90", metricLabel: "rappel de contexte · 147 tests", badge: "live", href: "/work/nexus" },
-        { id: "maestro", name: "MAESTRO", outcome: "Plateforme multi-agents : une demande en entrée, un travail fini en sortie.", metric: "84/84", metricLabel: "tests au vert", badge: "live", href: "/work/maestro" },
-        { id: "credit", name: "Risque de crédit", outcome: "Score de défaut calibré et expliqué sur 307 000 dossiers.", metric: "0,775", metricLabel: "AUC · Brier 0,067", badge: "live", href: "/work/credit" },
-        { id: "urbansense", name: "UrbanSense", outcome: "Jumeau numérique du trafic : streaming temps réel + prévision à 15 min.", metric: "< 0,87 s", metricLabel: "pour 95 % des messages", badge: "pfa", href: "/work/urbansense" },
-        { id: "walmart", name: "Ventes Walmart", outcome: "Prévision hebdomadaire de 45 magasins + rapport Power BI de 4 pages.", metric: "2,17 %", metricLabel: "d’erreur (MAPE)", badge: "live", href: "/work/walmart" },
-        { id: "aura", name: "AURA", outcome: "Poser des questions en français ou en anglais sur n’importe quel fichier de données.", metric: "55/55", metricLabel: "contrôles de bout en bout", badge: "live", href: "/work/aura" },
-        { id: "bi", name: "La loterie de la pluie", outcome: "Chaîne BI complète : SSIS → SQL Server → SSAS → Tableau, 19 pays.", metric: "4,2 M", metricLabel: "lignes · 18/18 contrôles qualité", badge: "school", href: "https://github.com/skayy47/loterie-de-la-pluie", wide: true },
+        { id: "nexus", cat: "ai", name: "nexus", outcome: "Assistant IA qui répond à partir des documents d’une entreprise, en citant ses sources.", metric: "0,90", metricLabel: "rappel de contexte · 147 tests", badge: "live", href: "/work/nexus" },
+        { id: "maestro", cat: "ai", name: "MAESTRO", outcome: "Plateforme multi-agents : une demande en entrée, un travail fini en sortie.", metric: "84/84", metricLabel: "tests au vert", badge: "live", href: "/work/maestro" },
+        { id: "aura", cat: "ai", name: "AURA", outcome: "Poser des questions en français ou en anglais sur n’importe quel fichier de données.", metric: "55/55", metricLabel: "contrôles de bout en bout", badge: "live", href: "/work/aura" },
+        { id: "credit", cat: "ml", name: "Risque de crédit", outcome: "Score de défaut calibré et expliqué sur 307 000 dossiers.", metric: "0,775", metricLabel: "AUC · Brier 0,067", badge: "live", href: "/work/credit" },
+        { id: "walmart", cat: "ml", name: "Ventes Walmart", outcome: "Prévision hebdomadaire de 45 magasins + rapport Power BI de 4 pages.", metric: "2,17 %", metricLabel: "d’erreur (MAPE)", badge: "live", href: "/work/walmart" },
+        { id: "urbansense", cat: "ml", name: "UrbanSense", outcome: "Jumeau numérique du trafic : streaming temps réel + prévision à 15 min.", metric: "< 0,87 s", metricLabel: "pour 95 % des messages", badge: "pfa", href: "/work/urbansense" },
+        { id: "bi", cat: "bi", name: "La loterie de la pluie", outcome: "Chaîne BI complète : SSIS → modèle en étoile SQL Server → Tableau, 19 pays.", metric: "4,2 M", metricLabel: "lignes · 18/18 contrôles qualité", badge: "school", href: "#dashboards", wide: true },
       ],
     },
     dashboards: {

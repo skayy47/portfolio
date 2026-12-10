@@ -54,7 +54,7 @@ export function Nav() {
 
   const links = [
     { label: c.nav.work, href: "#work" },
-    { label: c.nav.approach, href: "#approach" },
+    { label: c.nav.approach, href: "#dashboards" },
     { label: c.nav.journey, href: "#journey" },
     { label: c.nav.stack, href: "#stack" },
   ];

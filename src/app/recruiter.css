@@ -515,3 +515,309 @@
     padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
   }
 }
+
+/* ---- Tableau showcase (replaced the philosophy section, 12-10) ------- */
+.dash-pipe {
+  list-style: none;
+  margin: 1.6rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.dash-pipe li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-faint);
+}
+.dash-pipe span {
+  padding: 0.38rem 0.8rem;
+  border-radius: 99px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+.dash-viewer {
+  margin-top: 1.6rem;
+}
+.dash-tabs {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 0.2rem 0.1rem 0.6rem;
+}
+.dash-tabs::-webkit-scrollbar {
+  display: none;
+}
+.dash-tab {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.6rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-soft);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  overflow: hidden;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 0.25s var(--ease),
+    color 0.25s var(--ease),
+    border-color 0.25s var(--ease),
+    transform 0.14s var(--ease);
+}
+.dash-tab:active {
+  transform: scale(0.97);
+}
+.dash-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.dash-tab-n {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  color: var(--text-faint);
+}
+.dash-tab.is-on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+.dash-tab.is-on .dash-tab-n {
+  color: color-mix(in oklab, var(--bg) 70%, transparent);
+}
+@media (hover: hover) and (pointer: fine) {
+  .dash-tab:not(.is-on):hover {
+    border-color: var(--border-2);
+    color: var(--ink);
+  }
+}
+.dash-prog {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-3));
+  transform-origin: left;
+  animation: dashProg linear both;
+}
+@keyframes dashProg {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.dash-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  gap: 1.4rem;
+  align-items: center;
+}
+.dash-stage {
+  margin: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--surface-2);
+  border: 1px solid var(--border-2);
+  box-shadow: var(--shadow-lift);
+  touch-action: pan-y;
+  user-select: none;
+}
+.dash-chrome {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 30px;
+  padding: 0 0.8rem;
+  border-bottom: 1px solid var(--border);
+}
+.dash-chrome i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--border-2);
+}
+.dash-chrome span {
+  margin-left: 0.5rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.7rem;
+  color: var(--text-faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dash-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #faf7f2;
+}
+.dash-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.025);
+  transition:
+    opacity 0.6s var(--ease),
+    transform 1.2s var(--ease-out);
+  pointer-events: none;
+}
+.dash-frame img.is-on {
+  opacity: 1;
+  transform: none;
+}
+.dash-swap {
+  animation: dashSwap 0.5s var(--ease-out) both;
+}
+@keyframes dashSwap {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+}
+.dash-kicker {
+  margin: 0;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.dash-title {
+  margin: 0.5rem 0 0.45rem;
+  font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.dash-caption {
+  margin: 0;
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+.dash-metric {
+  margin: 1.1rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.dash-metric strong {
+  font-size: clamp(2rem, 4.6vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.dash-metric span {
+  font-size: 0.86rem;
+  color: var(--text-soft);
+  line-height: 1.4;
+}
+.dash-links {
+  margin-top: 1.3rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+}
+.dash-repo {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: underline;
+  text-decoration-color: var(--border-2);
+  text-underline-offset: 4px;
+}
+.dash-auto {
+  margin: 0.9rem 0 0;
+  font-size: 0.78rem;
+  color: var(--text-faint);
+}
+.dash-facts {
+  list-style: none;
+  margin: 1.8rem 0 0;
+  padding: 1.1rem 0 0;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2.4rem;
+}
+.dash-facts li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.dash-facts strong {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.dash-facts span {
+  font-size: 0.86rem;
+  color: var(--text-soft);
+}
+.dash-facts .dash-badge {
+  align-items: center;
+  padding: 0.3rem 0.75rem;
+  border-radius: 99px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+.dash-badge i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-3);
+}
+@media (max-width: 900px) {
+  .dash-body {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+}
+@media (max-width: 640px) {
+  .dash-pipe svg {
+    display: none;
+  }
+  .dash-facts {
+    gap: 0.8rem 1.6rem;
+  }
+  .dash-facts strong {
+    font-size: 1.35rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dash-frame img,
+  .dash-swap,
+  .dash-prog {
+    transition: none !important;
+    animation: none !important;
+  }
+}

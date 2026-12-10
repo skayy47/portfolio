@@ -202,6 +202,18 @@ export interface SiteContent {
     badges: Record<GlanceBadge, string>;
     tiles: GlanceTile[];
   };
+  dashboards: {
+    eyebrow: string;
+    title: { pre: string; grad: string };
+    lead: string;
+    badge: string;
+    pipeline: string[];
+    facts: { value: string; label: string }[];
+    open: string;
+    repo: string;
+    auto: string;
+    items: { id: string; tab: string; title: string; caption: string; metric: string; metricLabel: string }[];
+  };
   dock: { label: string; cv: string; email: string };
   footer: { quote: string; built: string };
   systemsMap: {
@@ -224,7 +236,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
         maestro: { role: "Agents", thesis: { technical: "Orchestrates multi-agent AI into verifiable deliverables.", business: "Turns a request into a finished piece of work." } },
       },
     },
-    nav: { work: "Work", approach: "Approach", journey: "Journey", stack: "Stack", services: "Services", contact: "Contact", talk: "Let’s talk" },
+    nav: { work: "Work", approach: "Dashboards", journey: "Journey", stack: "Stack", services: "Services", contact: "Contact", talk: "Let’s talk" },
     hero: {
       technical: {
         roles: ["AI / ML ENGINEER", "BUILDER OF PRODUCTION AI"],
@@ -536,6 +548,28 @@ export const CONTENT: Record<Locale, SiteContent> = {
         { id: "bi", name: "La loterie de la pluie", outcome: "Full BI chain: SSIS → SQL Server → SSAS → Tableau, 19 countries.", metric: "4.2 M", metricLabel: "rows · 18/18 quality checks", badge: "school", href: "https://github.com/skayy47/loterie-de-la-pluie", wide: true },
       ],
     },
+    dashboards: {
+      eyebrow: "Business intelligence · Tableau",
+      title: { pre: "La loterie de la pluie: ", grad: "five dashboards, one question." },
+      lead: "Does rain decide the harvest? A full BI chain on 19 Mediterranean countries: SSIS loads FAO, World Bank and ministry data into a SQL Server star schema, and five Tableau dashboards tell the story. Team project at ISGA.",
+      badge: "Team project · ISGA",
+      pipeline: ["SSIS · 8 packages", "SQL Server · star schema", "Tableau · 5 dashboards + story"],
+      facts: [
+        { value: "4.2 M", label: "rows in the warehouse" },
+        { value: "18/18", label: "quality checks passing" },
+        { value: "19", label: "countries compared" },
+      ],
+      open: "Open full size",
+      repo: "See the code on GitHub",
+      auto: "Plays by itself. Tap a tab to take over.",
+      items: [
+        { id: "d1", tab: "The shock", title: "A harvest that collapses in one season", caption: "Morocco’s wheat by campaign; dry years in ochre.", metric: "−66 %", metricLabel: "Morocco wheat, 8.07 Mt → 2.73 Mt in one year" },
+        { id: "d2", tab: "The map", title: "Morocco: 2nd most unstable harvest of 19", caption: "Wheat volatility on a map of 19 countries, ranked live.", metric: "68.3", metricLabel: "Morocco’s volatility, vs 7.9 for Egypt" },
+        { id: "d3", tab: "The why", title: "The more rain varies, the more the harvest is a lottery", caption: "Rain variability × wheat volatility; bubble size = irrigated land.", metric: "r = 0.66", metricLabel: "rain variability vs wheat volatility, 19 countries" },
+        { id: "d4", tab: "Explore", title: "Pick a crop, pick a country", caption: "Production and price on a dual axis, plus the yields of all 19 countries.", metric: "2,731,123 t", metricLabel: "Morocco’s 2016 wheat, read live from the warehouse" },
+        { id: "d5", tab: "Data quality", title: "Numbers you can check", caption: "FAO vs Moroccan ministry figures, FAO quality codes, the last SSIS run.", metric: "120", metricLabel: "cross-checks · 108 identical · 3 flagged · 8/8 packages OK" },
+      ],
+    },
     dock: { label: "Quick contact", cv: "CV", email: "Email" },
     footer: { quote: "“Every artifact is verifiable. Every system ships.”", built: "Built with Next.js · React Three Fiber · GSAP" },
   },
@@ -551,7 +585,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
         maestro: { role: "Agents", thesis: { technical: "Orchestre une IA multi-agents en livrables vérifiables.", business: "Transforme une demande en travail fini." } },
       },
     },
-    nav: { work: "Projets", approach: "Approche", journey: "Parcours", stack: "Stack", services: "Services", contact: "Contact", talk: "Discutons" },
+    nav: { work: "Projets", approach: "Dashboards", journey: "Parcours", stack: "Stack", services: "Services", contact: "Contact", talk: "Discutons" },
     hero: {
       technical: {
         roles: ["INGÉNIEUR IA / ML", "BÂTISSEUR D’IA EN PRODUCTION"],
@@ -861,6 +895,28 @@ export const CONTENT: Record<Locale, SiteContent> = {
         { id: "walmart", name: "Ventes Walmart", outcome: "Prévision hebdomadaire de 45 magasins + rapport Power BI de 4 pages.", metric: "2,17 %", metricLabel: "d’erreur (MAPE)", badge: "live", href: "/work/walmart" },
         { id: "aura", name: "AURA", outcome: "Poser des questions en français ou en anglais sur n’importe quel fichier de données.", metric: "55/55", metricLabel: "contrôles de bout en bout", badge: "live", href: "/work/aura" },
         { id: "bi", name: "La loterie de la pluie", outcome: "Chaîne BI complète : SSIS → SQL Server → SSAS → Tableau, 19 pays.", metric: "4,2 M", metricLabel: "lignes · 18/18 contrôles qualité", badge: "school", href: "https://github.com/skayy47/loterie-de-la-pluie", wide: true },
+      ],
+    },
+    dashboards: {
+      eyebrow: "Business intelligence · Tableau",
+      title: { pre: "La loterie de la pluie : ", grad: "cinq tableaux de bord, une question." },
+      lead: "La pluie décide-t-elle de la récolte ? Une chaîne BI complète sur 19 pays méditerranéens : SSIS charge les données FAO, Banque mondiale et ministère dans un modèle en étoile SQL Server, et cinq tableaux de bord Tableau racontent l’histoire. Projet d’équipe à l’ISGA.",
+      badge: "Projet d’équipe · ISGA",
+      pipeline: ["SSIS · 8 packages", "SQL Server · modèle en étoile", "Tableau · 5 tableaux de bord + story"],
+      facts: [
+        { value: "4,2 M", label: "lignes dans l’entrepôt" },
+        { value: "18/18", label: "contrôles qualité au vert" },
+        { value: "19", label: "pays comparés" },
+      ],
+      open: "Voir en grand",
+      repo: "Voir le code sur GitHub",
+      auto: "Défile tout seul. Touchez un onglet pour reprendre la main.",
+      items: [
+        { id: "d1", tab: "Le choc", title: "Une récolte qui s’effondre en une saison", caption: "Blé du Maroc par campagne ; années sèches en ocre.", metric: "−66 %", metricLabel: "blé du Maroc, 8,07 Mt → 2,73 Mt en un an" },
+        { id: "d2", tab: "La carte", title: "Maroc : 2e récolte la plus instable sur 19", caption: "Volatilité du blé sur la carte des 19 pays, classement en direct.", metric: "68,3", metricLabel: "volatilité du Maroc, contre 7,9 pour l’Égypte" },
+        { id: "d3", tab: "Le pourquoi", title: "Plus la pluie varie, plus la récolte est une loterie", caption: "Variabilité de la pluie × volatilité du blé ; taille = terres irriguées.", metric: "r = 0,66", metricLabel: "variabilité de la pluie vs volatilité du blé, 19 pays" },
+        { id: "d4", tab: "Explorer", title: "Choisir une culture, choisir un pays", caption: "Production et prix en double axe, puis les rendements des 19 pays.", metric: "2 731 123 t", metricLabel: "blé du Maroc en 2016, lu en direct dans l’entrepôt" },
+        { id: "d5", tab: "Qualité", title: "Des chiffres qu’on peut vérifier", caption: "FAO ↔ ministère de l’Agriculture, codes qualité FAO, dernière exécution SSIS.", metric: "120", metricLabel: "rapprochements · 108 identiques · 3 alertes · 8/8 packages OK" },
       ],
     },
     dock: { label: "Contact rapide", cv: "CV", email: "E-mail" },

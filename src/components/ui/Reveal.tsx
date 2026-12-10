@@ -20,7 +20,8 @@ export function Reveal({ children, className = "", delay = 0, blur = false }: Pr
   useGSAP(
     () => {
       withMotion(() => {
-        gsap.fromTo(
+        const el = ref.current!;
+        const tween = gsap.fromTo(
           ref.current,
           { opacity: 0, y: 26, ...(blur ? { filter: "blur(6px)" } : null) },
           {
@@ -39,6 +40,32 @@ export function Reveal({ children, className = "", delay = 0, blur = false }: Pr
             },
           }
         );
+
+        /* Failsafe, independent of ScrollTrigger's cached positions: content
+           that loads or folds above (images, filters, "read more") can leave
+           a trigger measured in the wrong place, and the block would then
+           sit at opacity 0 for good. If the browser itself says the block is
+           on screen and it is still invisible 1.2 s later, show it. */
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        const io = new IntersectionObserver(
+          ([e]) => {
+            clearTimeout(timer);
+            if (!e.isIntersecting) return;
+            timer = setTimeout(() => {
+              if (Number(getComputedStyle(el).opacity) < 0.05) {
+                tween.scrollTrigger?.kill();
+                gsap.to(el, { opacity: 1, y: 0, filter: "none", duration: 0.5, ease: "siteOut", overwrite: true });
+              }
+              io.disconnect();
+            }, 1200);
+          },
+          { threshold: 0.1 }
+        );
+        io.observe(el);
+        return () => {
+          clearTimeout(timer);
+          io.disconnect();
+        };
       });
     },
     // revertOnUpdate is required: with non-empty dependencies @gsap/react defers
